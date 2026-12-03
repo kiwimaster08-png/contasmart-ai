@@ -13,6 +13,9 @@
     // Cambia aquí el nombre que aparece en el pie de página.
     autor: 'Elaborado por: Luis Emilio Santana Azcorra',
     claveAlmacen: 'contasmart-ai:v1',
+    // Hoja de Google Sheets que el Dashboard conecta automáticamente para cualquier visitante.
+    // Pega aquí el enlace de tu hoja compartida como "Cualquier persona con el enlace".
+    sheetsPredeterminado: 'https://docs.google.com/spreadsheets/d/1re4nzoL2UwWRvEe2R3PQ2kF_lxeG5BJG1PZUFIYSt7A/edit?usp=sharing',
     categorias: ['Combustibles', 'Papelería y oficina', 'Servicios (luz, agua, teléfono)', 'Tecnología y software',
       'Alimentos y viáticos', 'Honorarios', 'Arrendamiento', 'Mantenimiento', 'Mercancías e insumos', 'Otros']
   };

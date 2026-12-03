@@ -238,6 +238,7 @@
     const catNorm = Object.fromEntries(CS.config.categorias.map(c => [norm(c), c]));
     for (const fila of filas.slice(iEnc + 1)) {
       if (!fila || !fila.some(c => String(c ?? '').trim())) continue;
+      if (fila.some(c => /^total(es)?$/i.test(String(c ?? '').trim()))) continue; // fila de totales
       const g = c => mapa[c] !== undefined ? fila[mapa[c]] : null;
       let subtotal = CS.parseMonto(g('subtotal')), iva = CS.parseMonto(g('iva')), total = CS.parseMonto(g('total'));
       if (total === null && subtotal !== null) total = CS.r2(subtotal + (iva || 0));
@@ -357,13 +358,13 @@
     $('gs-conectar').addEventListener('click', () => {
       const url = $('gs-url').value.trim();
       if (!CS.urlSheetsCSV(url)) return CS.toast('Pega el enlace completo de tu hoja de Google Sheets.', 'err');
-      CS.state.ajustes.sheetsUrl = url; CS.guardar(); estadoGS(); sincronizarSheets(false);
+      CS.state.ajustes.sheetsUrl = url; CS.state.ajustes.sheetsDesconectado = false; CS.guardar(); estadoGS(); sincronizarSheets(false);
     });
     $('gs-actualizar').addEventListener('click', () => sincronizarSheets(false));
     $('gs-desconectar').addEventListener('click', async () => {
       const ok = await CS.confirmar('Desconectar Google Sheets', '¿Quitar la conexión y los registros que vinieron de la hoja?', 'Desconectar');
       if (!ok) return;
-      CS.state.ajustes.sheetsUrl = ''; CS.state.ajustes.sheetsAuto = false;
+      CS.state.ajustes.sheetsUrl = ''; CS.state.ajustes.sheetsAuto = false; CS.state.ajustes.sheetsDesconectado = true;
       CS.state.facturas = CS.state.facturas.filter(f => f.origen !== 'Google Sheets');
       $('gs-url').value = ''; $('gs-nota').textContent = 'Conexión eliminada.';
       CS.cambio('facturas'); estadoGS();
@@ -376,6 +377,7 @@
       CS.state.ajustes.scriptUrl = u; CS.guardar();
       CS.toast(u ? 'URL del Apps Script guardada. Ya puedes usar “Enviar a Google Sheets”.' : 'URL eliminada.', 'ok');
     });
+    if (!CS.state.ajustes.sheetsUrl && CS.config.sheetsPredeterminado && !CS.state.ajustes.sheetsDesconectado) CS.state.ajustes.sheetsUrl = CS.config.sheetsPredeterminado;
     estadoGS();
     CS.on('cambio', actualizar);
     actualizar();
