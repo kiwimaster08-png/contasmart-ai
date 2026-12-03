@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ContaSmart AI · Automatización financiera y contable</title>
+  <meta name="description" content="Plataforma web para extraer facturas, analizar gastos y convertir estados de cuenta bancarios a Excel. Proyecto de Contabilidad Financiera I, UADY.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ============ Iconos (sprite SVG) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-inicio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+    <symbol id="i-factura" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h7M9 17h7M9 9h2"/></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v3M11 11v7M15 13v5M19 7v11"/></symbol>
+    <symbol id="i-banco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></symbol>
+    <symbol id="i-guia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></symbol>
+    <symbol id="i-subir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-excel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol>
+    <symbol id="i-descarga" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></symbol>
+    <symbol id="i-basura" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-ojo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+    <symbol id="i-error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-candado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-sheets" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 12h8v6H9zM9 15h8M13 12v6"/></symbol>
+    <symbol id="i-recargar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+    <symbol id="i-intercambiar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h13"/><path d="m17 20 4-4-4-4"/><path d="M21 16H8"/></symbol>
+    <symbol id="i-externo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v6H4V6h6"/></symbol>
+    <symbol id="i-enviar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <!-- ============ Menú lateral ============ -->
+  <aside class="sidebar" id="sidebar">
+    <a class="marca" href="#inicio" aria-label="ContaSmart AI, inicio">
+      <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="12" fill="#1B5B4B"/>
+        <path d="M32.5 15.5A12 12 0 1 0 32.5 32.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        <rect x="21" y="25" width="3.6" height="7" rx="1.2" fill="#C9A96E"/>
+        <rect x="26.4" y="20" width="3.6" height="12" rx="1.2" fill="#C9A96E"/>
+        <rect x="31.8" y="22.5" width="3.6" height="9.5" rx="1.2" fill="#C9A96E" opacity=".75"/>
+      </svg>
+      <span class="marca-texto"><strong>ContaSmart <span>AI</span></strong><small>Automatización contable</small></span>
+    </a>
+
+    <nav class="nav" aria-label="Navegación principal">
+      <div class="nav-titulo">General</div>
+      <a href="#inicio" data-ruta="inicio"><svg><use href="#i-inicio"/></svg>Inicio</a>
+      <div class="nav-titulo">Aplicaciones</div>
+      <a href="#facturas" data-ruta="facturas"><svg><use href="#i-factura"/></svg>Extractor de facturas <span class="badge oculto" id="badge-facturas">0</span></a>
+      <a href="#dashboard" data-ruta="dashboard"><svg><use href="#i-dashboard"/></svg>Dashboard financiero</a>
+      <a href="#banco" data-ruta="banco"><svg><use href="#i-banco"/></svg>Estados de cuenta <span class="badge oculto" id="badge-banco">0</span></a>
+      <div class="nav-titulo">Ayuda</div>
+      <a href="#acerca" data-ruta="acerca"><svg><use href="#i-guia"/></svg>Guía y privacidad</a>
+    </nav>
+
+    <div class="sidebar-pie">
+      <div class="seguro"><svg width="16" height="16"><use href="#i-candado"/></svg><span>Tus documentos se procesan en este navegador. No se suben a ningún servidor.</span></div>
+    </div>
+  </aside>
+
+  <!-- ============ Contenido ============ -->
+  <div class="principal">
+    <header class="topbar">
+      <button class="btn-menu" id="btn-menu" aria-label="Abrir menú"><svg width="22" height="22"><use href="#i-menu"/></svg></button>
+      <div>
+        <h1 id="titulo-vista">Inicio</h1>
+        <div class="ruta" id="ruta-vista">ContaSmart AI · Panel principal</div>
+      </div>
+      <div class="topbar-acciones">
+        <a class="btn btn-sec btn-sm solo-incrustado" id="btn-pantalla-completa" target="_blank" rel="noopener" href="./"><svg><use href="#i-externo"/></svg><span>Abrir en pantalla completa</span></a>
+      </div>
+    </header>
+
+    <main class="contenido">
+
+      <!-- ===================== INICIO ===================== -->
+      <section class="vista" id="vista-inicio" data-titulo="Inicio" data-ruta-texto="ContaSmart AI · Panel principal">
+        <div class="hero">
+          <span class="hero-etiqueta"><svg width="14" height="14"><use href="#i-candado"/></svg>Plataforma de automatización financiera</span>
+          <h2>Del documento al análisis contable, <em>en segundos</em>.</h2>
+          <p>ContaSmart AI lee facturas y estados de cuenta en PDF (incluso escaneados, con OCR), organiza la información en tablas que puedes corregir, la valida y la convierte en indicadores, gráficas y archivos de Excel listos para trabajar.</p>
+          <div class="hero-acciones">
+            <a class="btn btn-oro" href="#facturas"><svg><use href="#i-factura"/></svg>Procesar facturas</a>
+            <a class="btn btn-sec" href="#banco"><svg><use href="#i-banco"/></svg>Convertir estado de cuenta</a>
+          </div>
+        </div>
+
+        <div class="seccion-titulo">Indicadores generales</div>
+        <div class="grid-kpi">
+          <div class="kpi"><div class="kpi-etiqueta"><i></i>Facturas registradas</div><div class="kpi-valor" id="h-facturas">0</div><div class="kpi-nota" id="h-facturas-nota">Sin registros aún</div></div>
+          <div class="kpi"><div class="kpi-etiqueta"><i></i>Total de gastos</div><div class="kpi-valor" id="h-gastos">$0.00</div><div class="kpi-nota">Suma de totales facturados</div></div>
+          <div class="kpi"><div class="kpi-etiqueta"><i></i>Proveedores</div><div class="kpi-valor" id="h-proveedores">0</div><div class="kpi-nota">RFC / emisores distintos</div></div>
+          <div class="kpi"><div class="kpi-etiqueta"><i></i>Movimientos bancarios</div><div class="kpi-valor" id="h-movs">0</div><div class="kpi-nota" id="h-movs-nota">Sin estado de cuenta cargado</div></div>
+        </div>
+
+        <div class="seccion-titulo">Aplicaciones</div>
+        <div class="grid-modulos">
+          <article class="modulo">
+            <div class="modulo-icono"><svg><use href="#i-factura"/></svg></div>
+            <span class="modulo-num">Aplicación 01</span>
+            <h3>Extractor de facturas PDF a Excel</h3>
+            <p>Carga varias facturas a la vez y obtén emisor, RFC, fecha, subtotal, IVA, total y concepto.</p>
+            <ul><li>PDF digital, PDF escaneado (OCR), imagen o XML CFDI</li><li>Validación de importes y RFC</li><li>Exporta a Excel (.xlsx) o CSV</li></ul>
+            <a class="btn btn-primario" href="#facturas">Abrir extractor</a>
+          </article>
+          <article class="modulo">
+            <div class="modulo-icono"><svg><use href="#i-dashboard"/></svg></div>
+            <span class="modulo-num">Aplicación 02</span>
+            <h3>Dashboard financiero interactivo</h3>
+            <p>Indicadores y gráficas que se actualizan con las facturas extraídas o con datos importados.</p>
+            <ul><li>Gastos por proveedor, categoría y fecha</li><li>Filtros dinámicos</li><li>Importa Excel, CSV o Google Sheets</li></ul>
+            <a class="btn btn-primario" href="#dashboard">Abrir dashboard</a>
+          </article>
+          <article class="modulo">
+            <div class="modulo-icono"><svg><use href="#i-banco"/></svg></div>
+            <span class="modulo-num">Aplicación 03</span>
+            <h3>Extractor de estados de cuenta</h3>
+            <p>Convierte un estado de cuenta bancario en PDF en una tabla de movimientos con cargos y abonos separados.</p>
+            <ul><li>Detección de columnas y saldos</li><li>Verificación del saldo renglón por renglón</li><li>Exporta a Excel (.xlsx) o CSV</li></ul>
+            <a class="btn btn-primario" href="#banco">Abrir extractor bancario</a>
+          </article>
+        </div>
+
+        <div class="seccion-titulo">Cómo funciona</div>
+        <div class="pasos">
+          <div class="paso"><strong>Carga tus documentos</strong><span>Arrastra facturas o estados de cuenta en PDF. Si están escaneados, el OCR reconoce el texto.</span></div>
+          <div class="paso"><strong>Revisa y corrige</strong><span>La tabla marca en ámbar lo que no cuadra (por ejemplo, Subtotal + IVA ≠ Total). Corrige directo en la celda.</span></div>
+          <div class="paso"><strong>Analiza y exporta</strong><span>El dashboard se actualiza solo. Descarga todo en Excel o envíalo a Google Sheets.</span></div>
+        </div>
+
+        <div class="seccion-titulo">Archivos de prueba</div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><div><h3>¿Quieres probar la plataforma?</h3><p>Documentos de muestra con datos ficticios (no corresponden a ninguna empresa real). Descárgalos y cárgalos en cada aplicación.</p></div></div>
+          <div class="muestras">
+            <a class="chip-archivo" href="muestras/factura_muestra_1.pdf" download><svg><use href="#i-factura"/></svg>Factura 1 (PDF digital)</a>
+            <a class="chip-archivo" href="muestras/factura_muestra_2.pdf" download><svg><use href="#i-factura"/></svg>Factura 2 (otro formato)</a>
+            <a class="chip-archivo" href="muestras/factura_muestra_3_escaneada.pdf" download><svg><use href="#i-factura"/></svg>Factura 3 (escaneada, OCR)</a>
+            <a class="chip-archivo" href="muestras/factura_muestra_4.xml" download><svg><use href="#i-factura"/></svg>Factura 4 (XML CFDI 4.0)</a>
+            <a class="chip-archivo" href="muestras/gastos_muestra.csv" download><svg><use href="#i-excel"/></svg>Gastos (CSV para dashboard)</a>
+            <a class="chip-archivo" href="muestras/estado_cuenta_muestra.pdf" download><svg><use href="#i-banco"/></svg>Estado de cuenta (PDF)</a>
+            <a class="chip-archivo" href="muestras/estado_cuenta_muestra_escaneado.pdf" download><svg><use href="#i-banco"/></svg>Estado de cuenta (escaneado)</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== FACTURAS ===================== -->
+      <section class="vista" id="vista-facturas" data-titulo="Extractor de facturas" data-ruta-texto="Aplicación 01 · PDF / XML → Excel">
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><div><h2>Cargar facturas</h2><p>Selecciona o arrastra varios archivos a la vez: PDF (digital o escaneado), imágenes JPG/PNG o XML de CFDI.</p></div></div>
+          <div class="zona-carga" id="zona-facturas">
+            <input type="file" id="input-facturas" multiple accept=".pdf,.xml,.png,.jpg,.jpeg,application/pdf,text/xml,image/*" aria-label="Seleccionar facturas">
+            <div class="icono"><svg width="26" height="26"><use href="#i-subir"/></svg></div>
+            <strong>Arrastra aquí tus facturas o haz clic para seleccionarlas</strong>
+            <span>PDF, XML, JPG o PNG · varios archivos a la vez · se procesan en tu navegador</span>
+          </div>
+          <div class="opciones-carga">
+            <label><input type="checkbox" id="fac-ocr-auto" checked> Usar OCR automáticamente si el PDF está escaneado</label>
+            <label><input type="checkbox" id="fac-ocr-forzar"> Forzar OCR en todos los PDF</label>
+          </div>
+          <div class="progreso oculto" id="fac-progreso">
+            <div class="progreso-cab"><span><span class="spinner"></span> <span id="fac-progreso-texto">Procesando…</span></span><span id="fac-progreso-pct">0%</span></div>
+            <div class="progreso-barra"><div id="fac-progreso-barra"></div></div>
+            <div class="progreso-detalle" id="fac-progreso-detalle"></div>
+          </div>
+          <div class="registro" id="fac-registro"></div>
+        </div>
+
+        <div class="tarjeta">
+          <div class="tarjeta-cab">
+            <div><h2>Facturas extraídas</h2><p>Haz clic en cualquier celda para corregirla. La validación se recalcula al instante.</p></div>
+          </div>
+          <div class="barra">
+            <div class="resumen-validacion" id="fac-resumen"></div>
+            <div class="espaciador"></div>
+            <button class="btn btn-sec btn-sm" id="fac-agregar"><svg><use href="#i-mas"/></svg>Agregar fila</button>
+            <button class="btn btn-sec btn-sm" id="fac-sheets" title="Envía los registros a tu Google Sheets (requiere configurar la conexión en el Dashboard)"><svg><use href="#i-enviar"/></svg>Enviar a Google Sheets</button>
+            <button class="btn btn-sec btn-sm" id="fac-csv"><svg><use href="#i-descarga"/></svg>CSV</button>
+            <button class="btn btn-primario btn-sm" id="fac-excel"><svg><use href="#i-excel"/></svg>Exportar Excel</button>
+            <button class="btn btn-peligro btn-sm" id="fac-limpiar"><svg><use href="#i-basura"/></svg>Limpiar</button>
+          </div>
+          <div class="tabla-wrap">
+            <table class="tabla" id="tabla-facturas">
+              <thead><tr>
+                <th>Archivo</th><th>Emisor</th><th>RFC</th><th>Fecha</th><th>Concepto</th><th>Categoría</th>
+                <th class="num">Subtotal</th><th class="num">IVA</th><th class="num">Total</th><th>Validación</th><th></th>
+              </tr></thead>
+              <tbody></tbody>
+              <tfoot></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== DASHBOARD ===================== -->
+      <section class="vista" id="vista-dashboard" data-titulo="Dashboard financiero" data-ruta-texto="Aplicación 02 · Indicadores y gráficas">
+        <div class="tarjeta">
+          <div class="filtros">
+            <label class="campo">Desde<input type="date" id="f-desde"></label>
+            <label class="campo">Hasta<input type="date" id="f-hasta"></label>
+            <label class="campo">Proveedor<select id="f-proveedor"><option value="">Todos</option></select></label>
+            <label class="campo">Categoría<select id="f-categoria"><option value="">Todas</option></select></label>
+            <button class="btn btn-sec" id="f-limpiar"><svg><use href="#i-recargar"/></svg>Restablecer</button>
+            <div style="flex:1"></div>
+            <button class="btn btn-primario" id="dash-excel"><svg><use href="#i-excel"/></svg>Exportar vista</button>
+          </div>
+        </div>
+
+        <div class="grid-kpi" style="margin-top:20px">
+          <div class="kpi"><div class="kpi-etiqueta"><i></i>Total de operaciones</div><div class="kpi-valor" id="k-ops">0</div><div class="kpi-nota" id="k-ops-nota">facturas en el filtro</div></div>
+          <div class="kpi"><div class="kpi-etiqueta"><i></i>Total de gastos</div><div class="kpi-valor" id="k-total">$0.00</div><div class="kpi-nota">Suma de totales</div></div>
+          <div class="kpi"><div class="kpi-etiqueta"><i></i>Subtotal acumulado</div><div class="kpi-valor" id="k-subtotal">$0.00</div><div class="kpi-nota">Base antes de impuestos</div></div>
+          <div class="kpi"><div class="kpi-etiqueta"><i></i>IVA acumulado</div><div class="kpi-valor" id="k-iva">$0.00</div><div class="kpi-nota" id="k-iva-nota">IVA acreditable</div></div>
+          <div class="kpi"><div class="kpi-etiqueta"><i></i>Número de proveedores</div><div class="kpi-valor" id="k-prov">0</div><div class="kpi-nota">emisores distintos</div></div>
+        </div>
+
+        <div class="grid-graficas">
+          <div class="grafica"><h3>Gastos por proveedor</h3><p>Total facturado por emisor (10 principales)</p><div class="lienzo"><canvas id="g-proveedor" role="img" aria-label="Gráfica de barras de gastos por proveedor"></canvas><div class="sin-datos oculto">Sin datos para mostrar</div></div></div>
+          <div class="grafica"><h3>Distribución de gastos</h3><p>Participación de cada categoría en el total</p><div class="lienzo"><canvas id="g-categoria" role="img" aria-label="Gráfica de distribución de gastos por categoría"></canvas><div class="sin-datos oculto">Sin datos para mostrar</div></div></div>
+          <div class="grafica"><h3>Evolución de gastos por fecha</h3><p>Total facturado por periodo</p><div class="lienzo"><canvas id="g-fecha" role="img" aria-label="Gráfica de línea de evolución de gastos"></canvas><div class="sin-datos oculto">Sin datos para mostrar</div></div></div>
+          <div class="grafica"><h3>Comparación de importes</h3><p>Subtotal e IVA por mes (la suma de ambos es el total)</p><div class="lienzo"><canvas id="g-comparacion" role="img" aria-label="Gráfica de barras de subtotal e IVA por mes"></canvas><div class="sin-datos oculto">Sin datos para mostrar</div></div></div>
+        </div>
+
+        <div class="grafica oculto" id="bloque-flujo" style="margin-top:20px">
+          <h3>Flujo del estado de cuenta</h3><p>Cargos y abonos por día, tomados del extractor bancario (Aplicación 03)</p>
+          <div class="lienzo"><canvas id="g-flujo" role="img" aria-label="Gráfica de cargos y abonos por día"></canvas></div>
+        </div>
+
+        <div class="seccion-titulo">Fuentes de datos</div>
+        <div class="fuentes">
+          <div class="tarjeta" style="margin:0">
+            <div class="tarjeta-cab"><div><h3>Importar Excel o CSV</h3><p>Agrega registros desde un archivo. Se reconocen columnas como Proveedor/Emisor, RFC, Fecha, Subtotal, IVA, Total, Concepto y Categoría.</p></div></div>
+            <div class="fila-form">
+              <label class="btn btn-sec" style="position:relative;overflow:hidden"><svg><use href="#i-subir"/></svg>Seleccionar archivo<input type="file" id="input-importar" accept=".xlsx,.xls,.csv" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>
+              <button class="btn btn-sec" id="btn-plantilla"><svg><use href="#i-descarga"/></svg>Descargar plantilla</button>
+            </div>
+            <div class="nota" id="nota-importar">Los registros importados se suman a los de las facturas extraídas.</div>
+          </div>
+
+          <div class="tarjeta" style="margin:0">
+            <div class="tarjeta-cab"><div><h3>Google Sheets</h3><p>Conecta una hoja compartida como “Cualquier persona con el enlace (lector)”.</p></div><div class="acciones"><span class="estado-conexion" id="gs-estado"><span class="punto"></span>Sin conectar</span></div></div>
+            <div class="fila-form">
+              <input type="url" id="gs-url" placeholder="https://docs.google.com/spreadsheets/d/…/edit#gid=0">
+              <button class="btn btn-primario" id="gs-conectar"><svg><use href="#i-sheets"/></svg>Conectar</button>
+            </div>
+            <div class="opciones-carga">
+              <label><input type="checkbox" id="gs-auto"> Actualizar automáticamente cada 60 s</label>
+              <button class="btn btn-sec btn-sm" id="gs-actualizar" disabled><svg><use href="#i-recargar"/></svg>Actualizar ahora</button>
+              <button class="btn btn-peligro btn-sm" id="gs-desconectar" disabled>Desconectar</button>
+            </div>
+            <div class="nota" id="gs-nota">Al actualizar, los registros de Google Sheets se reemplazan por la versión más reciente de la hoja.</div>
+            <details style="margin-top:12px">
+              <summary style="cursor:pointer;font-weight:700;font-size:13.5px;color:var(--verde-700)">Enviar datos desde ContaSmart a Google Sheets (opcional)</summary>
+              <p class="nota">Pega la URL de tu Apps Script publicado como aplicación web (instrucciones en la guía: archivo <code>apps-script/Code.gs</code>). Con esto, los botones “Enviar a Google Sheets” escriben las facturas y movimientos en tu hoja.</p>
+              <div class="fila-form"><input type="url" id="gs-script" placeholder="https://script.google.com/macros/s/…/exec"><button class="btn btn-sec" id="gs-script-guardar">Guardar</button></div>
+            </details>
+          </div>
+        </div>
+
+        <div class="seccion-titulo">Detalle de operaciones (vista filtrada)</div>
+        <div class="tabla-wrap" style="max-height:420px">
+          <table class="tabla" id="tabla-dashboard">
+            <thead><tr><th>Fecha</th><th>Proveedor</th><th>RFC</th><th>Concepto</th><th>Categoría</th><th>Origen</th><th class="num">Subtotal</th><th class="num">IVA</th><th class="num">Total</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================== BANCO ===================== -->
+      <section class="vista" id="vista-banco" data-titulo="Extractor de estados de cuenta" data-ruta-texto="Aplicación 03 · Estado de cuenta PDF → Excel">
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><div><h2>Cargar estado de cuenta</h2><p>Sube el PDF de tu estado de cuenta (digital o escaneado). Se detectan las columnas de cargos, abonos y saldo, y cada movimiento se comprueba contra el saldo.</p></div></div>
+          <div class="zona-carga" id="zona-banco">
+            <input type="file" id="input-banco" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/*" aria-label="Seleccionar estado de cuenta">
+            <div class="icono"><svg width="26" height="26"><use href="#i-subir"/></svg></div>
+            <strong>Arrastra aquí tu estado de cuenta o haz clic para seleccionarlo</strong>
+            <span>PDF de cualquier banco · si está escaneado se usa OCR</span>
+          </div>
+          <div class="opciones-carga">
+            <label><input type="checkbox" id="ban-ocr-auto" checked> Usar OCR automáticamente si el PDF está escaneado</label>
+            <label><input type="checkbox" id="ban-ocr-forzar"> Forzar OCR</label>
+          </div>
+          <div class="progreso oculto" id="ban-progreso">
+            <div class="progreso-cab"><span><span class="spinner"></span> <span id="ban-progreso-texto">Procesando…</span></span><span id="ban-progreso-pct">0%</span></div>
+            <div class="progreso-barra"><div id="ban-progreso-barra"></div></div>
+            <div class="progreso-detalle" id="ban-progreso-detalle"></div>
+          </div>
+          <div class="meta-banco oculto" id="ban-meta">
+            <label class="campo">Banco detectado<input type="text" id="ban-nombre"></label>
+            <label class="campo">Saldo inicial<input type="text" id="ban-saldo-inicial" class="num" style="text-align:right"></label>
+            <label class="campo">Saldo final reportado<input type="text" id="ban-saldo-final" class="num" style="text-align:right"></label>
+          </div>
+        </div>
+
+        <div class="grid-kpi" style="margin-top:20px">
+          <div class="kpi"><div class="kpi-etiqueta"><i></i>Movimientos</div><div class="kpi-valor" id="b-movs">0</div><div class="kpi-nota" id="b-movs-nota">—</div></div>
+          <div class="kpi"><div class="kpi-etiqueta"><i></i>Total cargos (retiros)</div><div class="kpi-valor" id="b-cargos">$0.00</div><div class="kpi-nota" id="b-cargos-n">0 cargos</div></div>
+          <div class="kpi"><div class="kpi-etiqueta"><i></i>Total abonos (depósitos)</div><div class="kpi-valor" id="b-abonos">$0.00</div><div class="kpi-nota" id="b-abonos-n">0 abonos</div></div>
+          <div class="kpi"><div class="kpi-etiqueta"><i></i>Saldo final calculado</div><div class="kpi-valor" id="b-saldo">$0.00</div><div class="kpi-nota">Saldo inicial − cargos + abonos</div></div>
+        </div>
+        <div class="conciliacion oculto" id="ban-conciliacion"></div>
+
+        <div class="tarjeta" style="margin-top:20px">
+          <div class="tarjeta-cab"><div><h2>Movimientos</h2><p>Edita cualquier celda o usa ⇄ para pasar un importe de cargo a abono (o al revés).</p></div></div>
+          <div class="barra">
+            <input type="text" id="ban-buscar" placeholder="Buscar en descripción…" style="min-width:220px">
+            <select id="ban-tipo"><option value="">Todos los movimientos</option><option value="cargo">Solo cargos</option><option value="abono">Solo abonos</option><option value="revisar">Por revisar</option></select>
+            <div class="espaciador"></div>
+            <button class="btn btn-sec btn-sm" id="ban-agregar"><svg><use href="#i-mas"/></svg>Agregar movimiento</button>
+            <button class="btn btn-sec btn-sm" id="ban-sheets"><svg><use href="#i-enviar"/></svg>Enviar a Google Sheets</button>
+            <button class="btn btn-sec btn-sm" id="ban-csv"><svg><use href="#i-descarga"/></svg>CSV</button>
+            <button class="btn btn-primario btn-sm" id="ban-excel"><svg><use href="#i-excel"/></svg>Exportar Excel</button>
+            <button class="btn btn-peligro btn-sm" id="ban-limpiar"><svg><use href="#i-basura"/></svg>Limpiar</button>
+          </div>
+          <div class="tabla-wrap">
+            <table class="tabla" id="tabla-banco">
+              <thead><tr><th>#</th><th>Fecha</th><th>Descripción / concepto</th><th class="num">Cargo</th><th class="num">Abono</th><th class="num">Saldo</th><th>Verificación</th><th></th></tr></thead>
+              <tbody></tbody>
+              <tfoot></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== ACERCA ===================== -->
+      <section class="vista" id="vista-acerca" data-titulo="Guía y privacidad" data-ruta-texto="Cómo usar ContaSmart AI">
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><div><h2>Guía rápida</h2></div></div>
+          <div style="color:var(--gris-700);font-size:14.5px;max-width:860px">
+            <p><strong>1. Extractor de facturas.</strong> Carga uno o varios PDF, imágenes o XML. Para cada archivo, ContaSmart lee el texto con PDF.js; si el PDF no tiene texto (está escaneado) aplica OCR con Tesseract.js en español. Después localiza las etiquetas típicas de un CFDI (Emisor, RFC, Fecha, Subtotal, IVA, Total, Descripción) y llena la tabla. Si cargas el XML del CFDI, los datos se leen directamente del comprobante fiscal, sin margen de error.</p>
+            <p><strong>2. Validación.</strong> Cada factura se revisa: Subtotal + IVA − retenciones = Total, tasa de IVA (16%, 8% o 0%), formato de RFC, fecha válida y posibles duplicados. Lo que necesita revisión aparece en ámbar con la explicación al pasar el cursor.</p>
+            <p><strong>3. Dashboard.</strong> Usa automáticamente las facturas extraídas y los registros importados de Excel, CSV o Google Sheets. Los indicadores y las cuatro gráficas responden a los filtros de fecha, proveedor y categoría.</p>
+            <p><strong>4. Estados de cuenta.</strong> El extractor identifica el encabezado de columnas (Cargos/Retiros, Abonos/Depósitos, Saldo) y asigna cada importe según su posición en la página. Luego comprueba cada renglón: saldo anterior − cargo + abono = saldo. Si un importe quedó en la columna equivocada, lo corrige usando el saldo.</p>
+            <p><strong>Limitaciones honestas.</strong> El OCR depende de la calidad del escaneo: con imágenes borrosas puede confundir dígitos, por eso la tabla es editable y la validación avisa cuando los importes no cuadran. Los formatos de factura muy distintos pueden requerir corregir algún campo a mano.</p>
+          </div>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><div><h2>Privacidad y seguridad</h2></div></div>
+          <ul style="color:var(--gris-700);font-size:14.5px;max-width:860px;margin:0;padding-left:20px">
+            <li>Los documentos <strong>no se suben a ningún servidor</strong>: se leen y procesan dentro de tu navegador.</li>
+            <li>No se guardan los PDF. Solo se conservan los datos extraídos en este navegador (almacenamiento local) para que no se pierdan al recargar; el botón <em>Limpiar</em> los borra por completo.</li>
+            <li>Google Sheets solo se usa si tú lo conectas; el envío de datos requiere tu propio Apps Script.</li>
+          </ul>
+        </div>
+        <div class="tarjeta">
+          <div class="tarjeta-cab"><div><h2>Tecnologías</h2></div></div>
+          <p style="color:var(--gris-700);font-size:14.5px;margin:0">HTML5, CSS3 y JavaScript · PDF.js (lectura de PDF) · Tesseract.js (OCR en español) · SheetJS (Excel/CSV) · Chart.js (gráficas) · Google Sheets (lectura por enlace público y escritura opcional con Apps Script). Todas son herramientas gratuitas y se sirven desde el mismo sitio.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="pie">
+      <span><strong>ContaSmart AI</strong> · Proyecto académico · Contabilidad Financiera I · Universidad Autónoma de Yucatán</span>
+      <span id="pie-autor"></span>
+    </footer>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- Bibliotecas (incluidas en /vendor para no depender de servicios externos) -->
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="vendor/chart.umd.min.js"></script>
+<!-- Aplicación -->
+<script src="js/core.js"></script>
+<script src="js/facturas.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/banco.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MUESTRA DE PRUEBA PARA CONTASMART AI - DATOS FICTICIOS - SIN VALIDEZ FISCAL -->
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital" Version="4.0" Serie="H" Folio="215" Fecha="2026-11-20T17:05:12" SubTotal="5000.00" Moneda="MXN" Total="4766.67" TipoDeComprobante="I" Exportacion="01" MetodoPago="PUE" FormaPago="03" LugarExpedicion="97000">
+  <cfdi:Emisor Rfc="CCA190618MN1" Nombre="CONSULTORES CONTABLES ASOCIADOS" RegimenFiscal="601"/>
+  <cfdi:Receptor Rfc="CCA200110KJ7" Nombre="COMERCIALIZADORA DEL CAMPUS" DomicilioFiscalReceptor="97000" RegimenFiscalReceptor="601" UsoCFDI="G03"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="84111500" Cantidad="1" ClaveUnidad="E48" Descripcion="Honorarios por servicios de asesoria contable noviembre 2026" ValorUnitario="5000.00" Importe="5000.00" ObjetoImp="02">
+      <cfdi:Impuestos>
+        <cfdi:Traslados><cfdi:Traslado Base="5000.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="800.00"/></cfdi:Traslados>
+        <cfdi:Retenciones><cfdi:Retencion Base="5000.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.106667" Importe="533.33"/><cfdi:Retencion Base="5000.00" Impuesto="001" TipoFactor="Tasa" TasaOCuota="0.100000" Importe="500.00"/></cfdi:Retenciones>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+  </cfdi:Conceptos>
+  <cfdi:Impuestos TotalImpuestosRetenidos="1033.33" TotalImpuestosTrasladados="800.00">
+    <cfdi:Retenciones><cfdi:Retencion Impuesto="001" Importe="500.00"/><cfdi:Retencion Impuesto="002" Importe="533.33"/></cfdi:Retenciones>
+    <cfdi:Traslados><cfdi:Traslado Base="5000.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="800.00"/></cfdi:Traslados>
+  </cfdi:Impuestos>
+  <cfdi:Complemento><tfd:TimbreFiscalDigital Version="1.1" UUID="D41E8B3C-7A2F-4C19-9B60-3E5F7A8C2D14" FechaTimbrado="2026-11-20T17:06:01" RfcProvCertif="SAT970701NN3" SelloCFD="muestra" NoCertificadoSAT="00000000000000000000" SelloSAT="muestra"/></cfdi:Complemento>
+</cfdi:Comprobante>
